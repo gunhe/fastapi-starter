@@ -1,8 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
 /**
- * {{cookiecutter.project_name}}
- * {{cookiecutter.project_name}} API
+ * demo100
+ * demo100 API
  *
  * The version of the OpenAPI document: 0.1.0
  * 

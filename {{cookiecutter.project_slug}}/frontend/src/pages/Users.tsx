@@ -14,10 +14,10 @@ import {
 export const UserList = (props: any) => (
   <List {...props}>
     <Datagrid>
-      <TextField source="id" />
-      <EmailField source="email" />
-      <BooleanField source="is_active" />
-      <BooleanField source="is_superuser" />
+      <TextField source={'id' as any} />
+      <EmailField source={'email' as any} />
+      <BooleanField source={'is_active' as any} />
+      <BooleanField source={'is_superuser' as any} />
       <EditButton />
     </Datagrid>
   </List>
@@ -26,10 +26,10 @@ export const UserList = (props: any) => (
 export const UserEdit = (props: any) => (
   <Edit {...props}>
     <SimpleForm>
-      <TextInput source="id" />
-      <TextInput source="email" />
-      <BooleanInput source="is_active" />
-      <BooleanInput source="is_superuser" />
+      <TextInput source={'id' as any} />
+      <TextInput source={'email' as any} />
+      <BooleanInput source={'is_active' as any} />
+      <BooleanInput source={'is_superuser' as any} />
     </SimpleForm>
   </Edit>
 );

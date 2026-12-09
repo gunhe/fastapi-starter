@@ -35,7 +35,7 @@ const Auth: React.FC<AuthProps> = ({
             </Avatar>
           </div>
           <CardHeader
-            title={`{{ cookiecutter.project_name }} - ${actionName}`}
+            title={`demo100 - ${actionName}`}
             sx={authStyles.header}
           />
           <div style={authStyles.form}>

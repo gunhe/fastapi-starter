@@ -11,7 +11,7 @@ const readApiBaseFromEnv = (): string => {
   } else if (process.env.REACT_APP_API_BASE) {
     return process.env.REACT_APP_API_BASE;
   }
-  return "http://localhost:{{ cookiecutter.backend_port }}";
+  return "http://localhost:8000";
 };
 
 const readAccessToken = async (): Promise<string> => {

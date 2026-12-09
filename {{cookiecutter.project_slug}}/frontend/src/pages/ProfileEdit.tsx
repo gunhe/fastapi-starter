@@ -93,8 +93,8 @@ export const ProfileEdit = ({ ...props }) => {
       key={profileVersion}
     >
       <SimpleForm record={data ? data : {}} toolbar={<CustomToolbar />}>
-        <TextInput source="id" disabled />
-        <TextInput source="email" validate={required()} />
+        <TextInput source={'id' as any} disabled />
+        <TextInput source={'email' as any} validate={required()} />
       </SimpleForm>
     </SaveContextProvider>
   );

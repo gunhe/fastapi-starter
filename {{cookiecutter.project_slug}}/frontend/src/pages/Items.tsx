@@ -12,8 +12,8 @@ import {
 export const ItemList = (props: any) => (
   <List {...props} filters={[]}>
     <Datagrid>
-      <TextField source="value" />
-      <TextField source="id" />
+      <TextField source={'value' as any} />
+      <TextField source={'id' as any} />
       <EditButton />
     </Datagrid>
   </List>
@@ -22,7 +22,7 @@ export const ItemList = (props: any) => (
 export const ItemEdit = (props: any) => (
   <Edit {...props}>
     <SimpleForm>
-      <TextInput source="value" />
+      <TextInput source={'value' as any} />
     </SimpleForm>
   </Edit>
 );
@@ -30,7 +30,7 @@ export const ItemEdit = (props: any) => (
 export const ItemCreate = (props: any) => (
   <Create {...props}>
     <SimpleForm>
-      <TextInput source="value" />
+      <TextInput source={'value' as any} />
     </SimpleForm>
   </Create>
 );

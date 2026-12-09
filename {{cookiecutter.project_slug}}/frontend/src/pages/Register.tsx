@@ -28,8 +28,8 @@ const Register = () => {
         navigate("/login");
       }
     } catch (e) {
-      const exp = e as AxiosError;
-      const errorMsg = exp.response?.data?.detail;
+      const exp = e as AxiosError<{ detail?: string }>;
+      const errorMsg = (exp.response as any)?.data?.detail;
       if (errorMsg) {
         notify(errorMsg, { type: "error" });
       } else {
