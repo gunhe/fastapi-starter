@@ -52,7 +52,7 @@ export function UsersMultiDeleteDialog<TData>({
     <ConfirmDialog
       open={open}
       onOpenChange={onOpenChange}
-      form='users-multi-delete-form'
+      handleConfirm={handleDelete}
       disabled={value.trim() !== CONFIRM_WORD}
       title={
         <span className='text-destructive'>
@@ -65,14 +65,7 @@ export function UsersMultiDeleteDialog<TData>({
         </span>
       }
       desc={
-        <form
-          id='users-multi-delete-form'
-          onSubmit={(e) => {
-            e.preventDefault()
-            handleDelete()
-          }}
-          className='space-y-4'
-        >
+        <div className='space-y-4'>
           <p className='mb-2'>
             Are you sure you want to delete the selected users? <br />
             This action cannot be undone.
@@ -84,7 +77,6 @@ export function UsersMultiDeleteDialog<TData>({
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={`Type "${CONFIRM_WORD}" to confirm.`}
-              autoFocus
             />
           </Label>
 
@@ -94,7 +86,7 @@ export function UsersMultiDeleteDialog<TData>({
               Please be careful, this operation can not be rolled back.
             </AlertDescription>
           </Alert>
-        </form>
+        </div>
       }
       confirmText='Delete'
       destructive
