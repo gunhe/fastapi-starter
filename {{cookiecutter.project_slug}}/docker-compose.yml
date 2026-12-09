@@ -25,10 +25,10 @@ services:
   #     context: frontend
   #   ports:
   #     - "{{ cookiecutter.frontend_port }}:80"
-  #   # volumes:
-  #   #   - ./frontend:/app:delegated
-  #   environment:
-  #     - NODE_ENV=production
+    # volumes:
+    #   - ./frontend:/app:delegated
+    # environment:
+    #   - NODE_ENV=production
 
   frontend:
     build:
