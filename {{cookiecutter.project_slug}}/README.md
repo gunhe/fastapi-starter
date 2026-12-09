@@ -29,6 +29,10 @@ alembic upgrade head
 使用 docker compose 启动本地开发实例
 
 ```bash
+# 构建
+docker-compose build --no-cache
+
+# 启动
 docker compose up -d
 
 # 生成迁移文件
