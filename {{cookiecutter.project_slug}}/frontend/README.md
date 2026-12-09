@@ -44,3 +44,37 @@ You don’t have to ever use `eject`. The curated feature set is suitable for sm
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
 To learn React, check out the [React documentation](https://reactjs.org/).
+
+
+## 快速开始
+
+```bash
+# 换源
+npm config set registry https://registry.npmmirror.com
+# 1. 安装依赖
+npm install
+
+# 2. 启动开发服务器
+npm start
+# 浏览器打开 http://localhost:3000
+
+# 3. 生产构建
+npm run build
+# 产物在 build/ 目录
+```
+
+
+```bash
+npm install -D typescript@4.6.4
+# 2. 彻底清
+rm -rf node_modules package-lock.json
+
+# 3. 重装（会按 package.json 重新解析）
+npm install
+
+# 4. 验证版本统一
+npm ls react-admin axios typescript
+
+# 5. 构建
+npm run build
+```
