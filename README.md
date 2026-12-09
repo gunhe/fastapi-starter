@@ -1,125 +1,58 @@
 # FastAPI-Starter
 
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-6-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/gaganpreet/fastapi-starter/cookiecutter-project-test.yml)
-![GitHub last commit (branch)](https://img.shields.io/github/last-commit/gaganpreet/fastapi-starter/main)
+简体中文 | [English](./README.en.md)
 
-A FastAPI based starter that relies heavily on existing plugins/frameworks. Integrates with OpenAPI Generator for a Typescript client, FastAPI Users for authentication, async-first with SQLAlchemy 2.0.
+
+一个基于 FastAPI 的脚手架，重度依赖现有的插件/框架。集成 OpenAPI Generator 生成 TypeScript 客户端，使用 FastAPI Users 处理认证，异步优先，基于 SQLAlchemy 2.0。
 
 ---
 
-## Features
+## 特性
 
-- Uses **best practices**: Factory pattern and environment variables for configuration
-- User registration, models, authentication using [**FastAPI Users**](https://github.com/fastapi-users/fastapi-users)
-- Modern admin interface using [**React-Admin**](https://marmelab.com/react-admin/)
-- **Github Action** for building docker images and running automated tests
-- **Dependabot** config to keep project dependencies up to date
-- Create Typescript bindings for front-end automatically from OpenAPI spec using [**OpenAPI-Generator**](https://github.com/OpenAPITools/openapi-generator/), no need to write/update code when backend changes
-- Async-first codebase with **SQLAlchemy 2.0** and Alembic for database migrations
-- **pytest** with example tests included
-- Integration tests with **Cypress**
-- Docker images for frontend and backend
-- Includes extra Dockerfile (backend serves frontend) for straightforward production deployment
-- Pre-commit hooks with [Black](https://github.com/psf/black), [autoflake](https://github.com/PyCQA/autoflake), [isort](https://github.com/pycqa/isort), [flake8](https://github.com/PyCQA/flake8), [prettier](https://github.com/prettier/prettier), [eslint](https://github.com/eslint/eslint) for consistent code standards
+- 遵循**最佳实践**：工厂模式，使用环境变量进行配置
+- 使用 [**FastAPI Users**](https://github.com/fastapi-users/fastapi-users) 实现用户注册、模型定义与认证
+- 使用 [**React-Admin**](https://marmelab.com/react-admin/) 的现代管理后台
+- **GitHub Action** 用于构建 Docker 镜像并运行自动化测试
+- **Dependabot** 配置，保持项目依赖更新
+- 通过 [**OpenAPI-Generator**](https://github.com/OpenAPITools/openapi-generator/) 根据 OpenAPI 规范自动生成前端 TypeScript 绑定，后端变更时无需手写/更新代码
+- 基于 **SQLAlchemy 2.0** 的异步优先代码库，使用 Alembic 管理数据库迁移
+- 内置示例测试的 **pytest**
+- 基于 **Cypress** 的集成测试
+- 前后端均提供 Docker 镜像
+- 额外提供 Dockerfile（由后端直接托管前端），便于直接用于生产部署
+- 集成 [Black](https://github.com/psf/black)、[autoflake](https://github.com/PyCQA/autoflake)、[isort](https://github.com/pycqa/isort)、[flake8](https://github.com/PyCQA/flake8)、[prettier](https://github.com/prettier/prettier)、[eslint](https://github.com/eslint/eslint) 的 pre-commit 钩子，保持一致的代码规范
 
 
-## How to use
+## 如何使用
 
-You need Python 3 and pip installed locally. Run the [cookiecutter](https://cookiecutter.readthedocs.io) command (at least 1.7) and you'll be asked a few prompts.
+本地需安装 Python 3 和 pip。运行 [cookiecutter](https://cookiecutter.readthedocs.io) 命令（至少 1.7 版本），按提示输入即可。
 
 ```bash
 pip3 install cookiecutter
-cookiecutter https://github.com/gaganpreet/fastapi-starter
+cookiecutter https://github.com/gunhe/fastapi-starter
 ```
 
-### Input variables
+### 输入变量
 
-The generator (cookiecutter) will ask you for some data, you might want to have at hand before generating the project.
+生成器（cookiecutter）会询问一些数据，建议在生成项目前提前准备好。
 
-The input variables, with their default values [default value], are:
+输入变量及其默认值如下：
 
-* `project_name`: The name of the project
-* `project_slug`: The development-friendly name of the project. By default, based on the project name.
-* `backend_port`: The backend port on the localhost.
-* `front_end_port`: The frontend port on the localhost.
+* `project_name`：项目名称
+* `project_slug`：适合开发使用的项目名，默认基于项目名称生成
+* `backend_port`：本地后端端口
+* `front_end_port`：本地前端端口
 
 
-If you want to keep up to date with upstream changes (i.e. changes in this template), then it's better to use [Cruft](https://cruft.github.io/cruft/), which is fully compatible with Cookiecutter.
+如果希望跟踪上游（即本模板）的更新，建议使用与 Cookiecutter 完全兼容的 [Cruft](https://cruft.github.io/cruft/)。
 
 ```bash
 pip3 install cruft
-cruft create https://github.com/gaganpreet/fastapi-starter
+cruft create https://github.com/gunhe/fastapi-starter
 ```
 
-Using cruft will generate a metadata file named `.cruft.json` (don't delete it). Later on you can update to the current version of this cookiecutter and import the changes to your generated project by running this command:
+使用 cruft 会生成名为 `.cruft.json` 的元数据文件（请勿删除）。之后可通过以下命令更新到当前版本的 cookiecutter，并把改动导入你生成的项目：
 
 ```bash
 cruft update
 ```
-
-## Objectives
-
-- Sane defaults with few prompts
-- Secure
-- KISS principle
-
-## Preview
-
-#### View [live demo](https://demo-project-fastapi-starter.fly.dev) here.
-
-![Login page](assets/login.png)
-
-![Item page](assets/items.png)
-
-
-## Features not included
-
-The following features were left out in favour of simplicity:
-
-- Celery/Flower/Redis - Not needed for simple projects, Celery can be easily replaced with [background tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/).
-- Traefik configuration - I prefer [NGINX Proxy automation](https://github.com/evertramos/nginx-proxy-automation)
-
-### Things to do
-
-- [ ] Migrate to Ruff
-- [ ] Email templates
-
-
-## Contributors ✨
-
-Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
-
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/nadavof"><img src="https://avatars.githubusercontent.com/u/93834717?v=4?s=100" width="100px;" alt="nadavof"/><br /><sub><b>nadavof</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=nadavof" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="http://dustindavis.me/"><img src="https://avatars.githubusercontent.com/u/177353?v=4?s=100" width="100px;" alt="Dustin Davis"/><br /><sub><b>Dustin Davis</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=djedi" title="Documentation">📖</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://www.linkedin.com/in/hugo-tinoco/"><img src="https://avatars.githubusercontent.com/u/43675476?v=4?s=100" width="100px;" alt="Hugo Tinoco"/><br /><sub><b>Hugo Tinoco</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=h4ndzdatm0ld" title="Documentation">📖</a> <a href="https://github.com/gaganpreet/fastapi-starter/commits?author=h4ndzdatm0ld" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://mixedneeds.com/"><img src="https://avatars.githubusercontent.com/u/158175?v=4?s=100" width="100px;" alt="Michael Bunsen"/><br /><sub><b>Michael Bunsen</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=mihow" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/alexey-sveshnikov"><img src="https://avatars.githubusercontent.com/u/447089?v=4?s=100" width="100px;" alt="Alexey Sveshnikov"/><br /><sub><b>Alexey Sveshnikov</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=alexey-sveshnikov" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/javi-aranda"><img src="https://avatars.githubusercontent.com/u/24555230?v=4?s=100" width="100px;" alt="Javier Aranda Santos"/><br /><sub><b>Javier Aranda Santos</b></sub></a><br /><a href="https://github.com/gaganpreet/fastapi-starter/commits?author=javi-aranda" title="Code">💻</a></td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td align="center" size="13px" colspan="7">
-        <img src="https://raw.githubusercontent.com/all-contributors/all-contributors-cli/1b8533af435da9854653492b1327a23a4dbd0a10/assets/logo-small.svg">
-          <a href="https://all-contributors.js.org/docs/en/bot/usage">Add your contributions</a>
-        </img>
-      </td>
-    </tr>
-  </tfoot>
-</table>
-
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
-
-<!-- ALL-CONTRIBUTORS-LIST:END -->
-
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
