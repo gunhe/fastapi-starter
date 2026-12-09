@@ -1,22 +1,22 @@
 # {{ cookiecutter.project_name }}
 
-## Features
+## 功能特性
 
 - FastAPI
 - React Admin
-- SQLAlchemy and Alembic
-- Pre-commit hooks (black, autoflake, isort, flake8, prettier)
+- SQLAlchemy 与 Alembic
+- Pre-commit 钩子（black、autoflake、isort、flake8、prettier）
 - Github Action
-- Dependabot config
-- Docker images
+- Dependabot 配置
+- Docker 镜像
 
-## Good to know
+## 须知
 
-The frontend of this project uses React Admin. Follow the quick tutorial to understand how [React Admin](https://marmelab.com/react-admin/Tutorial.html) works.
+本项目前端使用 React Admin。建议先跟随快速教程了解 [React Admin](https://marmelab.com/react-admin/Tutorial.html) 的工作方式。
 
-## Step 1: Getting started
+## 第一步：快速开始
 
-迁移数据模型
+执行数据库迁移
 
 ```bash
 # 生成迁移文件
@@ -26,37 +26,37 @@ alembic revision --autogenerate -m "init tables"
 alembic upgrade head
 ```
 
-Start a local development instance with docker compose
+使用 docker compose 启动本地开发实例
 
 ```bash
 docker compose up -d
 
-# 生成迁移模型
+# 生成迁移文件
 docker compose exec backend alembic revision --autogenerate -m "init tables"
 
-# Run database migration
+# 执行数据库迁移
 docker compose exec backend alembic upgrade head
 
-# Create database used for testing
+# 创建测试用数据库
 # docker compose exec postgres createdb apptest -U postgres
 ```
 
-Now you can navigate to the following URLs:
+然后可以访问以下地址：
 
-- Backend OpenAPI docs: http://localhost:{{ cookiecutter.backend_port }}/docs/
-- Frontend: http://localhost:{{ cookiecutter.frontend_port }}
+- 后端 OpenAPI 文档：http://localhost:{{ cookiecutter.backend_port }}/docs/
+- 前端：http://localhost:{{ cookiecutter.frontend_port }}
 
-### Step 2: Setup pre-commit hooks and database
+### 第二步：配置 pre-commit 钩子与数据库
 
-Keep your code clean by using the configured pre-commit hooks. Follow the [instructions here to install pre-commit](https://pre-commit.com/). Once pre-commit is installed, run this command to install the hooks into your git repository:
+使用已配置好的 pre-commit 钩子保持代码整洁。请参考[安装 pre-commit 的说明](https://pre-commit.com/)。安装完成后，运行以下命令将钩子安装到 git 仓库：
 
 ```bash
 pre-commit install
 ```
 
-### Local development
+### 本地开发
 
-The backend setup of docker compose is set to automatically reload the app whenever code is updated. However, for frontend it's easier to develop locally.
+docker compose 中的后端服务配置为代码更新后自动重载。不过前端更适合在本地开发。
 
 ```bash
 docker compose stop frontend
@@ -65,67 +65,69 @@ yarn
 yarn start
 ```
 
-If you want to develop against something other than the default host, localhost:{{ cookiecutter.backend_port }}, you can set the `REACT_APP_API_BASE` environment variable:
+如果你想连接默认主机（localhost:{{ cookiecutter.backend_port }}）以外的地址，可以设置 `REACT_APP_API_BASE` 环境变量：
 
 ```bash
 export REACT_APP_API_BASE=http://mydomain.name:8000
 yarn start
 ```
 
-Don't forget to edit the `.env` file and update the `BACKEND_CORS_ORIGINS` value (add `http://mydomain:{{ cookiecutter.frontend_port }}` to the allowed origins).
+别忘了编辑 `.env` 文件并更新 `BACKEND_CORS_ORIGINS` 的值（将 `http://mydomain:{{ cookiecutter.frontend_port }}` 加入允许的来源）。
 
-### Rebuilding containers
+### 重新构建容器
 
-If you add a dependency, you'll need to rebuild your containers like this:
+如果你新增了依赖，需要这样重新构建容器：
 
 ```bash
 docker compose up -d --build
 ```
 
-### Regenerate front-end API package
+### 重新生成前端 API 包
 
-Instead of writing frontend API client manually, OpenAPI Generator is used. Typescript bindings for the backend API can be recreated with this command:
+无需手写前端 API 客户端，本项目使用 OpenAPI Generator。可以用以下命令重新生成后端 API 的 TypeScript 绑定：
 
 ```bash
 yarn genapi
 ```
 
-### Database migrations
+### 数据库迁移
 
-These two are the most used commands when working with alembic. For more info, follow through [Alembic's tutorial](https://alembic.sqlalchemy.org/en/latest/tutorial.html).
+使用 alembic 时最常用的两条命令如下。更多信息请参考 [Alembic 教程](https://alembic.sqlalchemy.org/en/latest/tutorial.html)。
 
 ```bash
-# Auto generate a revision
+# 自动生成迁移
 docker compose exec backend alembic revision --autogenerate -m 'message'
 
-# Apply latest changes
+# 应用最新变更
 docker compose exec backend alembic upgrade head
 ```
 
-### Backend tests
+### 后端测试
 
-The `Backend` service uses a hardcoded database named `apptest`. First, ensure that it's created
+`Backend` 服务使用名为 `apptest` 的硬编码数据库。请先确保已创建该数据库：
 
 ```bash
 docker compose exec postgres createdb apptest -U postgres
 ```
 
-Then you can run tests with this command:
+然后运行测试：
 
 ```bash
 docker compose run backend pytest --cov --cov-report term-missing
 ```
 
-### Single docker image
+### 单一 Docker 镜像
 
-There's a monolith/single docker image that uses FastAPI to serve static assets. You can use this image to deploy directly to Heroku, Fly.io or anywhere where you can run a Dockerfile without having to build a complicated setup out of separate frontend and backend images.
+项目提供了一个单体（单一）Docker 镜像，使用 FastAPI 提供静态资源。
 
-## Recipes
+你可以用这个镜像直接部署到 Heroku、Fly.io 或任何能运行 Dockerfile 的地方，而无需搭建复杂的前后端分离镜像结构。
 
-#### Build and upload docker images to a repository
+## 常用配方
 
-Configure the [**build-push-action**](https://github.com/marketplace/actions/build-and-push-docker-images) in `.github/workflows/test.yaml`.
+#### 构建并上传 Docker 镜像到仓库
 
-## Credits
+在 `.github/workflows/test.yaml` 中配置 [**build-push-action**](https://github.com/marketplace/actions/build-and-push-docker-images)。
 
-Created with [FastAPI Starter](https://github.com/gaganpreet/fastapi-starter)
+## 致谢
+
+基于 [FastAPI Starter](https://github.com/gaganpreet/fastapi-starter) 创建
