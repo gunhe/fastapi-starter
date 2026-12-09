@@ -9,7 +9,8 @@ RUN yarn install --frozen-lockfile
 COPY . /app/
 
 RUN CI=1 yarn test
-
+RUN yarn config set registry https://registry.npmmirror.com
+RUN yarn config get registry
 RUN yarn build
 
 
