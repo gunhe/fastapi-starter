@@ -6,6 +6,7 @@
   "_copy_without_render": [
     "*node_modules",
     "*src/App.tsx",
-    "*pages/ProfileEdit.tsx"
+    "*pages/ProfileEdit.tsx",
+    "shadcn-admin/src/*.tsx"
   ]
 }
