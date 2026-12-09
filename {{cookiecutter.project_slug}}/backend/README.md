@@ -1,6 +1,7 @@
 
 
 ```bash
+# 生成迁移文件
 alembic revision --autogenerate -m "init tables"
 
 # 升级到最新

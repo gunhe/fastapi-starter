@@ -16,16 +16,29 @@ The frontend of this project uses React Admin. Follow the quick tutorial to unde
 
 ## Step 1: Getting started
 
+迁移数据模型
+
+```bash
+# 生成迁移文件
+alembic revision --autogenerate -m "init tables"
+
+# 升级到最新
+alembic upgrade head
+```
+
 Start a local development instance with docker compose
 
 ```bash
 docker compose up -d
 
+# 生成迁移模型
+docker compose exec backend alembic revision --autogenerate -m "init tables"
+
 # Run database migration
 docker compose exec backend alembic upgrade head
 
 # Create database used for testing
-docker compose exec postgres createdb apptest -U postgres
+# docker compose exec postgres createdb apptest -U postgres
 ```
 
 Now you can navigate to the following URLs:
