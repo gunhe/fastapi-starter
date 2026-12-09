@@ -7,6 +7,21 @@ from pydantic.networks import AnyHttpUrl
 from pydantic_settings import BaseSettings
 
 
+
+import os
+import sys
+from functools import cached_property
+from typing import Any
+
+from pydantic import HttpUrl, PostgresDsn, field_validator
+from pydantic.networks import AnyHttpUrl
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+print(f"BASE_DIR: {BASE_DIR}")
+
 class Settings(BaseSettings):
     PROJECT_NAME: str = "{{cookiecutter.project_name}}"
 
@@ -38,13 +53,19 @@ class Settings(BaseSettings):
 
     #     return v.replace("postgres://", "postgresql://")
 
-    # @cached_property
-    # def ASYNC_DATABASE_URL(self):
-    #     """Builds ASYNC_DATABASE_URL from DATABASE_URL."""
-    #     v = str(self.DATABASE_URL)
-    #     return v.replace("postgresql", "postgresql+asyncpg", 1) if v else v
-
+    @cached_property
+    def ASYNC_DATABASE_URL(self):
+        """Builds ASYNC_DATABASE_URL from DATABASE_URL."""
+        v = str(self.DATABASE_URL)
+        return v.replace("sqlite", "sqlite+aiosqlite", 1) if v else v
+    
     SECRET_KEY: str
+
+    model_config = SettingsConfigDict(
+        env_file=os.path.join(BASE_DIR, ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
 
 
 settings = Settings()
