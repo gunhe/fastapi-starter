@@ -18,31 +18,31 @@ class Settings(BaseSettings):
 
     BACKEND_CORS_ORIGINS: list[AnyHttpUrl] = []
 
-    TEST_DATABASE_URL: PostgresDsn | None = None
-    DATABASE_URL: PostgresDsn
+    TEST_DATABASE_URL: str | None = None
+    DATABASE_URL: str
 
-    @field_validator("DATABASE_URL", mode="before")
-    @classmethod
-    def build_test_database_url(cls, v: str | None, info: dict[str, Any]) -> str:
-        """Overrides DATABASE_URL with TEST_DATABASE_URL in test environment."""
-        if v is None:
-            raise ValueError("DATABASE_URL cannot be None")
+    # @field_validator("DATABASE_URL", mode="before")
+    # @classmethod
+    # def build_test_database_url(cls, v: str | None, info: dict[str, Any]) -> str:
+    #     """Overrides DATABASE_URL with TEST_DATABASE_URL in test environment."""
+    #     if v is None:
+    #         raise ValueError("DATABASE_URL cannot be None")
 
-        if "pytest" in sys.modules:
-            test_url = info.data.get("TEST_DATABASE_URL")
-            if not test_url:
-                raise ValueError(
-                    "pytest detected, but TEST_DATABASE_URL is not set in environment"
-                )
-            v = str(test_url)
+    #     if "pytest" in sys.modules:
+    #         test_url = info.data.get("TEST_DATABASE_URL")
+    #         if not test_url:
+    #             raise ValueError(
+    #                 "pytest detected, but TEST_DATABASE_URL is not set in environment"
+    #             )
+    #         v = str(test_url)
 
-        return v.replace("postgres://", "postgresql://")
+    #     return v.replace("postgres://", "postgresql://")
 
-    @cached_property
-    def ASYNC_DATABASE_URL(self):
-        """Builds ASYNC_DATABASE_URL from DATABASE_URL."""
-        v = str(self.DATABASE_URL)
-        return v.replace("postgresql", "postgresql+asyncpg", 1) if v else v
+    # @cached_property
+    # def ASYNC_DATABASE_URL(self):
+    #     """Builds ASYNC_DATABASE_URL from DATABASE_URL."""
+    #     v = str(self.DATABASE_URL)
+    #     return v.replace("postgresql", "postgresql+asyncpg", 1) if v else v
 
     SECRET_KEY: str
 
