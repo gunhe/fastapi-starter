@@ -62,19 +62,3 @@ npm start
 npm run build
 # 产物在 build/ 目录
 ```
-
-
-```bash
-npm install -D typescript@4.6.4
-# 2. 彻底清
-rm -rf node_modules package-lock.json
-
-# 3. 重装（会按 package.json 重新解析）
-npm install
-
-# 4. 验证版本统一
-npm ls react-admin axios typescript
-
-# 5. 构建
-npm run build
-```
