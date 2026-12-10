@@ -42,6 +42,7 @@ cookiecutter https://github.com/gunhe/fastapi-starter
 * `project_slug`：适合开发使用的项目名，默认基于项目名称生成
 * `backend_port`：本地后端端口
 * `front_end_port`：本地前端端口
+* `docs_port`：本地文档端口
 
 
 如果希望跟踪上游（即本模板）的更新，建议使用与 Cookiecutter 完全兼容的 [Cruft](https://cruft.github.io/cruft/)。

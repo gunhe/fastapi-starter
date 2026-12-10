@@ -40,6 +40,12 @@ services:
     # environment:
     #   - NODE_ENV=production
 
+  docs:
+    build:
+      context: docs
+    ports:
+      - "{{ cookiecutter.docs_port }}:80"
+
 
 # volumes:
 #   app-db-data:
