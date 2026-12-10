@@ -9,6 +9,8 @@
     "*src/App.tsx",
     "*pages/ProfileEdit.tsx",
     "shadcn-admin/src/*.tsx",
-    "docs/docs/*.md"
+    "docs/docs/*.md",
+    "docs/.vitepress/",
+    "docs/.vitepress/*"
   ]
 }
