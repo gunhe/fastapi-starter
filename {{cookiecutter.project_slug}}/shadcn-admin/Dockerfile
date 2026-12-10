@@ -10,31 +10,25 @@ RUN sed -i 's/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.li
     apt-get install -y git && \
     rm -rf /var/lib/apt/lists/*
 
-# 复制 package 文件
-COPY package*.json ./
-COPY pnpm-lock.yaml* ./
-
 # 设置环境变量跳过 lefthook
 ENV NPM_CONFIG_LEFTHOOK_INSTALL=false
 
-# 安装依赖
-# RUN npm config set registry https://registry.npmmirror.com && npm install pnpm -g || pnpm install --force
-# 设置 npm 镜像源并安装 pnpm
+# 装 pnpm
 RUN npm config set registry https://registry.npmmirror.com && \
     npm install -g pnpm
 
-# 安装依赖 - 使用 pnpm 并强制安装
-# RUN pnpm install --force --no-frozen-lockfile
-# 安装依赖 - 跳过钩子脚本
+# 复制 pnpm 相关文件
+COPY package.json pnpm-lock.yaml* ./
+
+# 用 pnpm 装（和宿主机一致）
 RUN pnpm install --force --no-frozen-lockfile --ignore-scripts
 
-# 复制源代码
+# 复制源码
 COPY . .
-# 构建项目
-RUN pnpm build
 
-# COPY . .
-# RUN npm config set registry https://registry.npmmirror.com && npm install && npm run build
+# 构建
+RUN npm run build
+# 或者直接 pnpm build
 
 FROM docker.1ms.run/nginx:alpine
 WORKDIR /usr/share/nginx/html
