@@ -14,7 +14,7 @@ services:
     build:
       context: backend
     ports:
-      - "{{ cookiecutter.backend_port }}:{{ cookiecutter.backend_port }}"
+      - "{{ cookiecutter.backend_port }}:8000"
     env_file: .env
     # depends_on:
     #   postgres:
